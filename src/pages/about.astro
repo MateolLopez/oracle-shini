@@ -4,7 +4,7 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import StarsBackground from '../components/StarsBackground.astro';
 
-import '../styles/about.css';
+import '../styles/about-layout.css';
 import { ui, type Lang } from "../data/ui";
 interface Props { lang?: Lang; }
 const { lang = "es" } = Astro.props;
@@ -48,18 +48,22 @@ const content = about[lang];
     </div>
 
     <section class="about-section">
-      <div class="about-two-col">
-        <div class="about-text-block">
-          <p class="about-eyebrow">&#10022; &nbsp; {t.artistEyebrow}</p>
-          <h2 class="section-heading">{content.artist.title}</h2>
-          {content.artist.paragraphs.map(paragraph => <p class="about-body">{paragraph}</p>)}
-        </div>
-        <div class="about-img-block">
+      <div class="about-flow">
+        <p class="about-eyebrow">&#10022; &nbsp; {t.artistEyebrow}</p>
+        <h2 class="section-heading">{content.artist.title}</h2>
+
+        <div class="about-img-block about-img-block--float-right">
           <div class="about-img-placeholder">
             <div class="about-img-placeholder-icon">&#9789;</div>
-            <div class="about-img-placeholder-text">{t.artistPhoto}<br />{t.insertImage}</div>
+            <div class="about-img-placeholder-text">
+              {t.artistPhoto}<br />{t.insertImage}
+            </div>
           </div>
         </div>
+
+        {content.artist.paragraphs.map(paragraph => (
+          <p class="about-body">{paragraph}</p>
+        ))}
       </div>
     </section>
 
@@ -69,21 +73,27 @@ const content = about[lang];
       <div class="div-line"></div>
     </div>
 
-    <section class="about-section about-section-alt">
-      <div class="about-two-col">
-        <div class="about-img-block">
-          <div class="about-img-placeholder">
-            <div class="about-img-placeholder-icon">&#10022;</div>
-            <div class="about-img-placeholder-text">{t.deckPhoto}<br />{t.insertImage}</div>
-          </div>
-        </div>
-        <div class="about-text-block" lang="es">
-          <p class="about-eyebrow" lang={lang}>&#10022; &nbsp; {t.projectEyebrow}</p>
-          <h2 class="section-heading">{project.title}</h2>
-          {project.paragraphs.map(paragraph => <p class="about-body">{paragraph}</p>)}
+<section class="about-section about-section-alt">
+  <div class="about-flow" lang="es">
+    <p class="about-eyebrow" lang={lang}>
+      &#10022; &nbsp; {t.projectEyebrow}
+    </p>
+    <h2 class="section-heading">{project.title}</h2>
+
+    <div class="about-img-block about-img-block--float-left">
+      <div class="about-img-placeholder">
+        <div class="about-img-placeholder-icon">&#10022;</div>
+        <div class="about-img-placeholder-text">
+          {t.deckPhoto}<br />{t.insertImage}
         </div>
       </div>
-    </section>
+    </div>
+
+    {project.paragraphs.map(paragraph => (
+      <p class="about-body">{paragraph}</p>
+    ))}
+  </div>
+</section>
 
     <div class="about-divider">
       <div class="div-line"></div>

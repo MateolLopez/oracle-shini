@@ -208,10 +208,13 @@ nav a:hover::after{transform:scaleX(1);}
 }
 
 /* ORNAMENTAL DIVIDER */
-.ornament{
-  display:flex;align-items:center;gap:0.7rem;
-  margin:0.5rem 0 1.5rem;
-  animation:fadeUp 1s ease both 0.5s;
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0.5rem 0 1.5rem;
+  animation: fadeUp 1s ease both 0.5s;
 }
 .ornament-line{width:80px;height:0.5px;background:linear-gradient(90deg,transparent,var(--gold));}
 .ornament-line.right{background:linear-gradient(90deg,var(--gold),transparent);}
