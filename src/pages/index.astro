@@ -3,23 +3,28 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StarsBackground from '../components/StarsBackground.astro';
+import { ui, type Lang } from "../data/ui";
+interface Props { lang?: Lang; }
+const { lang = "es" } = Astro.props;
+const t = ui[lang];
+import { DECK } from "../data/cards";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
-<BaseLayout>
-  <Nav />
+<BaseLayout lang={lang}>
+  <Nav lang={lang} page="" />
   <StarsBackground />
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-glow"></div>
 
-  <div class="card-fan" id="cardFan">
+    <div class="card-fan" id="cardFan">
     <!-- Carta izquierda (reverso) -->
     <div class="card-wrapper card-left">
-      <img src={`${import.meta.env.BASE_URL}images/cards/reverso-redondeado.png`} alt="Reverso carta" onerror="this.parentElement.style.background='rgba(8,21,64,0.9)';this.style.display='none'">
+      <img src={`${import.meta.env.BASE_URL}images/cards/reverso-redondeado.png`} alt={t.back} onerror="this.parentElement.style.background='rgba(8,21,64,0.9)';this.style.display='none'">
     </div>
     <!-- Carta derecha (reverso) -->
     <div class="card-wrapper card-right">
-      <img src={`${import.meta.env.BASE_URL}images/cards/reverso-redondeado.png`} alt="Reverso carta" onerror="this.parentElement.style.background='rgba(8,21,64,0.9)';this.style.display='none'">
+      <img src={`${import.meta.env.BASE_URL}images/cards/reverso-redondeado.png`} alt={t.back} onerror="this.parentElement.style.background='rgba(8,21,64,0.9)';this.style.display='none'">
     </div>
     <!-- Carta frontal principal -->
     <div class="card-wrapper card-front">
@@ -27,7 +32,7 @@ import StarsBackground from '../components/StarsBackground.astro';
     </div>
   </div>
 
-  <p class="oracle-subtitle-small">&#10022; &nbsp; Una invitación del cosmos &nbsp; &#10022;</p>
+  <p class="oracle-subtitle-small">&#10022; &nbsp; {t.invitation} &nbsp; &#10022;</p>
   <h1 class="oracle-title">Oracle of the<br>Second Chances</h1>
 
   <div class="ornament">
@@ -37,12 +42,12 @@ import StarsBackground from '../components/StarsBackground.astro';
       <span style="font-size:0.5rem;letter-spacing:0.1em;font-family:'Cinzel',serif;color:var(--gold);text-transform:uppercase;">&#9670;</span>
       <span style="font-size:0.7rem;">&#9790;</span>
     </div>
-    <div class="ornament-line right"></div>
+        <div class="ornament-line right"></div>
   </div>
 
-  <p class="oracle-tagline">Un recordatorio silencioso de que siempre hay otro camino hacia adelante.</p>
+  <p class="oracle-tagline">{t.tagline}</p>
 
-  <a href="https://kickstarter.com" target="_blank" class="btn-kick">&#10022; &nbsp; Ver en Kickstarter &nbsp; ↗</a>
+  <a href="https://kickstarter.com" target="_blank" class="btn-kick">&#10022; &nbsp; {t.kick} &nbsp; ↗</a>
 </section>
 
 <div class="section-divider">
@@ -53,55 +58,22 @@ import StarsBackground from '../components/StarsBackground.astro';
 
 <!-- CENTRO: PREVIEW -->
 <section class="center-section">
-  <p class="section-label">&#10022; &nbsp; Las cartas &nbsp; &#10022;</p>
-  <h2 class="section-heading">Una muestra del deck</h2>
+  <p class="section-label">&#10022; &nbsp; {t.cards} &nbsp; &#10022;</p>
+  <h2 class="section-heading">{t.discover}</h2>
 
   <button class="btn-gallery" onclick="toggleGallery()">
     <span class="gem-icon"></span>
-    <span id="gallery-label">Ver algunas cartas</span>
+    <span id="gallery-label">{t.show}</span>
     <span class="gem-icon"></span>
   </button>
 
-  <div class="card-grid" id="cardGrid">
-
-<div class="preview-card">
-  <img 
-    src={`${import.meta.env.BASE_URL}images/cards/eye-of-the-cosmos.jpg`} 
-    alt="Eye of the Cosmos"
-    onerror="handlePreviewCardError(this, '&#9789;', 'Eye of the Cosmos')"
-  >
-  <div class="card-label">Eye of the Cosmos</div>
-</div>
-
-<div class="preview-card">
-  <img 
-    src={`${import.meta.env.BASE_URL}images/cards/creator-of-worlds.jpg`} 
-    alt="Creator of Worlds"
-    onerror="handlePreviewCardError(this, '&#10022;', 'Creator of Worlds')"
-  >
-  <div class="card-label">Creator of Worlds</div>
-</div>
-
-    <div class="preview-card card-placeholder">
-      <div class="ph-moon">&#9789;</div>
-      <div class="ph-text">Próximamente</div>
-    </div>
-
-    <div class="preview-card card-placeholder">
-      <div class="ph-moon">&#10022;</div>
-      <div class="ph-text">Próximamente</div>
-    </div>
-
-    <div class="preview-card card-placeholder">
-      <div class="ph-moon">&#9790;</div>
-      <div class="ph-text">Próximamente</div>
-    </div>
-
-    <div class="preview-card card-placeholder">
-      <div class="ph-moon">&#9670;</div>
-      <div class="ph-text">Próximamente</div>
-    </div>
-
+  <div class="card-grid" id="cardGrid" data-show={t.show} data-hide={t.hide}>
+    {DECK.map(card => (
+      <div class="preview-card">
+        <img src={`${base}${card.img}`} alt={card.name} loading="lazy" onerror="handlePreviewCardError(this, '&#10022;', this.alt)" />
+        <div class="card-label" lang="en">{card.name}</div>
+      </div>
+    ))}
   </div>
 </section>
 
@@ -112,9 +84,10 @@ import StarsBackground from '../components/StarsBackground.astro';
 </div>
 
 <!-- FOOTER -->
-<Footer />
+<Footer lang={lang} />
 <script is:inline>
   let galleryOpen = false;
+
 
   function toggleGallery() {
     galleryOpen = !galleryOpen;
@@ -125,8 +98,14 @@ import StarsBackground from '../components/StarsBackground.astro';
     if (!grid || !label) return;
 
     grid.classList.toggle('visible', galleryOpen);
-    label.textContent = galleryOpen ? 'Ocultar cartas' : 'Ver algunas cartas';
+    grid.style.maxHeight = galleryOpen ? `${grid.scrollHeight}px` : '0px';
+    label.textContent = galleryOpen ? grid.dataset.hide : grid.dataset.show;
   }
+
+  window.addEventListener("resize", () => {
+    const grid = document.getElementById("cardGrid");
+    if (grid && galleryOpen) grid.style.maxHeight = `${grid.scrollHeight}px`;
+  });
 
   function handlePreviewCardError(img, icon, text) {
     img.onerror = null;

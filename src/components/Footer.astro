@@ -1,8 +1,15 @@
+---
+import { ui, type Lang } from '../data/ui';
+interface Props { lang?: Lang; }
+const { lang = 'es' } = Astro.props;
+const t = ui[lang];
+---
+
 <footer>
   <p class="footer-text">
-    El Oracle of the Second Chances te invita a revisitar los caminos que creías cerrados.<br />
-    Cada carta habla de cambio, perdón y nuevos comienzos.<br />
-    Un deck creado por una artista, para quienes están listos para recibirlos.
+    {t.footer1}<br />
+    {t.footer2}<br />
+    {t.footer3}
   </p>
 
   <div class="footer-divider"></div>
@@ -43,9 +50,9 @@
         <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
       </svg>
     </a>
-  </div>
+    </div>
 
   <p class="footer-copy">
-    © 2025 Oracle of the Second Chances &nbsp;&#10022;&nbsp; Todos los derechos reservados
+    © 2025 Oracle of the Second Chances &nbsp;&#10022;&nbsp; {t.rights}
   </p>
 </footer>

@@ -167,11 +167,11 @@
   text-align: center;
   line-height: 1.6;
   max-width: 190px;
+  white-space: pre-line;
   min-height: 3rem;
   opacity: 0;
   transition: opacity 0.4s 0.5s;
 }
-
 .daily-card-meaning.visible {
   opacity: 1;
 }

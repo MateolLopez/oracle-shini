@@ -5,20 +5,27 @@ import Footer from "../components/Footer.astro";
 import StarsBackground from "../components/StarsBackground.astro";
 
 import "../styles/dailyluck.css";
+import { ui, type Lang } from "../data/ui";
+interface Props { lang?: Lang; }
+const { lang = "es" } = Astro.props;
+const t = ui[lang];
+import { DECK } from "../data/cards";
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const readingDeck = DECK.map(card => ({ ...card, img: `${base}${card.img}` }));
 ---
 
-<BaseLayout title="Suerte del Día | Oracle of the Second Chances">
+<BaseLayout lang={lang} title={`${t.dailyTitle} | Oracle of the Second Chances`}>
   <StarsBackground />
 
-  <Nav />
+  <Nav lang={lang} page="dailyluck" />
 
   <main class="daily-luck-page">
     <section class="daily-luck-intro">
       <p class="section-label">
-        &#10022; &nbsp; Lectura diaria &nbsp; &#10022;
+        &#10022; &nbsp; {t.dailyLabel} &nbsp; &#10022;
       </p>
 
-      <h1 class="section-heading">Suerte del Día</h1>
+      <h1 class="section-heading">{t.dailyTitle}</h1>
 
       <div class="ornament">
         <div class="ornament-line"></div>
@@ -33,27 +40,27 @@ import "../styles/dailyluck.css";
       </div>
 
       <p class="daily-luck-instruction">
-        Elige una carta y descubre tu mensaje de hoy
+        {t.instruction}
       </p>
     </section>
 
     <section
       class="daily-luck-cards"
       id="cardsArea"
-      aria-label="Cartas de lectura diaria"
+      aria-label={t.dailyAria}
     >
       <div class="daily-luck-slot" id="slot0">
         <button
           class="daily-flip-wrap"
           onclick="revealCard(0)"
-          title="Elige esta carta"
+          title={t.choose}
           type="button"
         >
           <div class="daily-flip-inner" id="flip0">
             <div class="daily-flip-face daily-flip-back">
               <img
                 src={`${import.meta.env.BASE_URL}images/cards/reverso-redondeado.png`}
-                alt="Reverso de carta"
+                alt={t.back}
                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
               />
               <div class="daily-flip-back-placeholder" style="display:none">
@@ -64,28 +71,28 @@ import "../styles/dailyluck.css";
             <div class="daily-flip-face daily-flip-front" id="front0">
               <div class="daily-flip-front-placeholder" id="fph0">
                 <span>&#10022;</span>
-                <p>tu carta</p>
+                <p>{t.yourCard}</p>
               </div>
             </div>
           </div>
         </button>
 
-        <p class="daily-card-name" id="name0"></p>
-        <p class="daily-card-meaning" id="meaning0"></p>
+        <p class="daily-card-name" lang="en" id="name0"></p>
+        <p class="daily-card-meaning" lang="en" id="meaning0"></p>
       </div>
 
       <div class="daily-luck-slot" id="slot1">
         <button
           class="daily-flip-wrap"
           onclick="revealCard(1)"
-          title="Elige esta carta"
+          title={t.choose}
           type="button"
         >
           <div class="daily-flip-inner" id="flip1">
             <div class="daily-flip-face daily-flip-back">
               <img
                 src={`${import.meta.env.BASE_URL}images/cards/reverso-redondeado.png`}
-                alt="Reverso de carta"
+                alt={t.back}
                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
               />
               <div class="daily-flip-back-placeholder" style="display:none">
@@ -96,28 +103,28 @@ import "../styles/dailyluck.css";
             <div class="daily-flip-face daily-flip-front" id="front1">
               <div class="daily-flip-front-placeholder" id="fph1">
                 <span>&#10022;</span>
-                <p>tu carta</p>
+                <p>{t.yourCard}</p>
               </div>
             </div>
           </div>
         </button>
 
-        <p class="daily-card-name" id="name1"></p>
-        <p class="daily-card-meaning" id="meaning1"></p>
+        <p class="daily-card-name" lang="en" id="name1"></p>
+        <p class="daily-card-meaning" lang="en" id="meaning1"></p>
       </div>
 
       <div class="daily-luck-slot" id="slot2">
         <button
           class="daily-flip-wrap"
           onclick="revealCard(2)"
-          title="Elige esta carta"
+          title={t.choose}
           type="button"
         >
           <div class="daily-flip-inner" id="flip2">
             <div class="daily-flip-face daily-flip-back">
               <img
                 src={`${import.meta.env.BASE_URL}images/cards/reverso-redondeado.png`}
-                alt="Reverso de carta"
+                alt={t.back}
                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
               />
               <div class="daily-flip-back-placeholder" style="display:none">
@@ -128,14 +135,14 @@ import "../styles/dailyluck.css";
             <div class="daily-flip-face daily-flip-front" id="front2">
               <div class="daily-flip-front-placeholder" id="fph2">
                 <span>&#10022;</span>
-                <p>tu carta</p>
+                <p>{t.yourCard}</p>
               </div>
             </div>
           </div>
         </button>
 
-        <p class="daily-card-name" id="name2"></p>
-        <p class="daily-card-meaning" id="meaning2"></p>
+        <p class="daily-card-name" lang="en" id="name2"></p>
+        <p class="daily-card-meaning" lang="en" id="meaning2"></p>
       </div>
     </section>
 
@@ -145,7 +152,7 @@ import "../styles/dailyluck.css";
       onclick="resetReading()"
       type="button"
     >
-      ↺ &nbsp; Nueva lectura
+      ↺ &nbsp; {t.reset}
     </button>
 
     <div class="daily-section-div">
@@ -155,49 +162,9 @@ import "../styles/dailyluck.css";
     </div>
   </main>
 
-  <Footer />
+<Footer lang={lang} />
 
-  <script is:inline>
-    const BASE_URL = "/oracle-shini/";
-    const DECK = [
-      {
-        name: "Eye of the Cosmos",
-        img: BASE_URL + "images/cards/eye-of-the-cosmos.jpg",
-        meaning:
-          "El universo te observa con atención. Es momento de expandir tu visión más allá de lo conocido y confiar en la inteligencia del cosmos.",
-      },
-      {
-        name: "Creator of Worlds",
-        img: BASE_URL + "images/cards/creator-of-worlds.jpg",
-        meaning:
-          "Tienes el poder de dar forma a tu realidad. Cada pensamiento es semilla; cada acción, el inicio de algo nuevo y poderoso.",
-      },
-      {
-        name: "The Second Chance",
-        img: BASE_URL + "images/cards/the-second-chance.jpg",
-        meaning:
-          "El pasado no es una sentencia. Hoy se abre una puerta que creías cerrada para siempre. Entra sin miedo.",
-      },
-      {
-        name: "The Wanderer",
-        img: null,
-        meaning:
-          "No todo camino necesita destino conocido. La sabiduría nace de recorrer lo incierto con el corazón abierto.",
-      },
-      {
-        name: "The Mirror",
-        img: "/images/cards/the-mirror.jpg",
-        meaning:
-          "Lo que ves en los demás es reflejo tuyo. Observa con compasión y encontrarás la respuesta que buscabas.",
-      },
-      {
-        name: "Keeper of Stars",
-        img: null,
-        meaning:
-          "Guarda tus sueños con cuidado, pero no los encierres. El momento de compartirlos contigo misma ha llegado.",
-      },
-    ];
-
+  <script is:inline define:vars={{ DECK: readingDeck, yourCard: t.yourCard }}>
     let deck = [];
     let revealed = 0;
 
@@ -239,10 +206,12 @@ import "../styles/dailyluck.css";
         const placeholder = document.createElement("div");
         placeholder.className = "daily-flip-front-placeholder";
         placeholder.id = "fph" + i;
-        placeholder.innerHTML = "<span>&#10022;</span><p>tu carta</p>";
+        placeholder.innerHTML = "<span>&#10022;</span><p></p>";
+        placeholder.querySelector("p").textContent = yourCard;
 
         front.appendChild(placeholder);
 
+        wrap.disabled = false;
         wrap.style.cursor = "pointer";
         wrap.style.pointerEvents = "all";
       }
@@ -258,13 +227,15 @@ import "../styles/dailyluck.css";
       const flip = document.getElementById("flip" + idx);
       const wrap = document.querySelector("#slot" + idx + " .daily-flip-wrap");
 
-      if (!flip || !wrap || flip.classList.contains("flipped")) return;
+      if (!flip || !wrap || wrap.disabled || flip.classList.contains("flipped")) return;
 
       const card = deck[idx];
       const front = document.getElementById("front" + idx);
       const fph = document.getElementById("fph" + idx);
 
       if (!card || !front || !fph) return;
+
+      wrap.disabled = true;
 
       if (card.img) {
         fph.style.display = "none";

@@ -1,16 +1,21 @@
 ---
-const base  = import.meta.env.BASE_URL;
+import { ui, type Lang } from '../data/ui';
+interface Props { lang?: Lang; page?: '' | 'dailyluck' | 'about'; }
+const { lang = 'es', page = '' } = Astro.props;
+const t = ui[lang];
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const prefix = lang === 'en' ? `${base}en/` : base;
+const otherPrefix = lang === 'en' ? base : `${base}en/`;
 ---
 
 <nav>
-  <a href={base}>Inicio</a>
+  <a href={prefix}>{t.home}</a>
   <div class="nav-gem"></div>
-
-  <a href={`${base}dailyluck`}>El Oráculo</a>
+  <a href={`${prefix}dailyluck/`}>{t.dailyNav}</a>
   <div class="nav-gem"></div>
-
-  <a href={`${base}about`}>Sobre el proyecto</a>
+  <a href={`${prefix}about/`}>{t.aboutNav}</a>
   <div class="nav-gem"></div>
-
   <a href="https://kickstarter.com" target="_blank" rel="noopener noreferrer">Kickstarter</a>
+  <a href={`${otherPrefix}${page ? `${page}/` : ''}`} hreflang={lang === 'en' ? 'es' : 'en'} aria-label={t.switchLabel}>{t.switch}</a>
 </nav>
+```
